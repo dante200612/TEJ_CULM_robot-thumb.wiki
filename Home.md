@@ -120,3 +120,73 @@ int thumbControl(int sensorValue){
   return pos;
 }// thumbControl() ends
 ````
+
+
+
+
+FINAL CODE :(
+----------
+````
+//including the servo library
+#include <Servo.h>
+
+//creating a new servo named thumb
+Servo thumb;
+
+//creating the constants that dont change
+const int buttonone=4, buttontwo=6;
+
+//creating the variables that will change
+int thumbpos; 
+boolean buttononestate, buttontwostate;
+
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(9600);
+  
+  //attaching the servo named thumb to pin 8
+  thumb.attach(8);
+  
+  //setting it to the open position
+  thumbpos = 180;
+  thumb.write(thumbpos);
+  
+  //setting the button pins to input
+  pinMode(buttonone, INPUT);
+  pinMode(buttontwo, INPUT);
+}//void setup() ends
+
+void loop() {
+  // put your main code here, to run repeatedly:
+  
+  //reading the state of the buttons
+  buttononestate = digitalRead(buttonone);
+  buttontwostate =digitalRead(buttontwo);
+
+  //if the first button state is high the thumb closes
+  if(buttononestate == HIGH){
+    thumbpos++;
+  }
+  //if the second button state is high the thumb opens
+  else if(buttontwostate==HIGH){
+    thumbpos--;
+  }
+  
+ //creating an if statment that sets a maximum thumb pos of 180 and minimum thumb pos of 0
+  if(thumbpos >180){
+    thumbpos = 180;
+  }
+  
+  if(thumbpos <0){
+    thumbpos = 0;
+  }
+  //setting the thumb to the new position
+  thumb.write(thumbpos);
+  //printing the position of the thumb to the serial monitor
+  Serial.println(thumbpos);
+  //delaying 15 seconds to allow the thumb to smoothly go up and down
+  delay(15);
+  
+}//void loop() ends
+
+````
